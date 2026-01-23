@@ -6,12 +6,18 @@ export default async function Dashboard() {
   const supabase = await createClient()
   //Step 1 - get the user from the database
 
+  const { data: { user }, error } = await supabase.auth.getUser()
+
 
   //Step 2 - if the user is not found, redirect to the login page
 
+  if(error || !user) {
+    redirect('/login')
+  }
+
 
   //Step 3 - if the user is found, show the dashboard
-  const user = null;
+  
   return (
     <div style={{
       minHeight: '100vh',
