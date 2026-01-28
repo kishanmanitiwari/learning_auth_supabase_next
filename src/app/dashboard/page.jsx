@@ -18,10 +18,11 @@ export default async function Dashboard() {
 
   //Step 3 - if the user is found, show the dashboard
   
-  const { data: notes } = await supabase
-  .from('notes')
-  .select('*')
-  .order('created_at', { ascending: false })
+  const { data: notes, error: notesError } = await supabase
+    .from('notes')
+    .select('*')
+    .eq('user_id', user.id)
+    .order('created_at', { ascending: false })
 
 
 
